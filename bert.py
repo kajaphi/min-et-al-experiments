@@ -78,7 +78,7 @@ def prepare_mnli(split, m, use_amr):
     if split == "train":
         filename = "mnli_amr.txt"
     elif split == "dev":
-        filename = "data1_amr.txt"
+        filename = "mnli_dev_amr.txt"
         split = "validation_matched"
     else:
         assert False, "split must be 'train' or 'dev'"
