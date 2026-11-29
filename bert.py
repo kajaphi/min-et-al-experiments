@@ -83,7 +83,7 @@ def prepare_mnli(split, m, use_amr):
     else:
         assert False, "split must be 'train' or 'dev'"
 
-    mnli = load_dataset("multi_nli")
+    mnli = load_dataset("nyu-mll/multi_nli")
     if m == 0:
         mnli_split = mnli[split]
     else:
