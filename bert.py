@@ -303,7 +303,7 @@ def bert_train(args):
 
     # Calculate total training steps
     steps_per_epoch = (
-        len(train_dataset) + batch_size - 1
+        len(train_ds) + batch_size - 1
     ) // batch_size
     
     total_steps = steps_per_epoch * num_epochs
