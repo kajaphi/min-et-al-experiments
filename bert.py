@@ -299,6 +299,16 @@ def bert_train(args):
         batch_size = 64
 
 
+    num_epochs = 10 if args.long else 3
+
+    # Calculate total training steps
+    steps_per_epoch = (
+        len(train_dataset) + batch_size - 1
+    ) // batch_size
+    
+    total_steps = steps_per_epoch * num_epochs
+    warmup_steps = int(total_steps * 0.1)
+    
     training_args = TrainingArguments(
         output_dir=f"./results/{args.desc}-{args.seed}",
         eval_strategy="epoch",
@@ -310,11 +320,11 @@ def bert_train(args):
         learning_rate=2e-5,
         per_device_train_batch_size=batch_size,
         per_device_eval_batch_size=batch_size,
-        num_train_epochs=10 if args.long else 3,
+        num_train_epochs=num_epochs,
         weight_decay=0.01,
-        warmup_ratio=0.1,
+        warmup_steps=warmup_steps,
         disable_tqdm=not args.tqdm,
-        max_steps=-1,  # full epochs
+        max_steps=-1,
         seed=args.seed,
         logging_dir="./logs",
         report_to="none",
