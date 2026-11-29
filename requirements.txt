@@ -11,3 +11,4 @@ torch
 torch-geometric
 penman
 pillow>=8.0,<13.0
+pyarrow>=19.0.0,<24.0.0
