@@ -326,7 +326,6 @@ def bert_train(args):
         disable_tqdm=not args.tqdm,
         max_steps=-1,
         seed=args.seed,
-        logging_dir="./logs",
         report_to="none",
         lr_scheduler_type="linear"
     )
